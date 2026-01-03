@@ -12,7 +12,6 @@ import { DailyInsight } from "@/components/dashboard/daily-insight";
 import { QuickActions } from "@/components/dashboard/quick-actions";
 import { RoomStatus } from "@/components/dashboard/room-status";
 import { useDevices } from "@/components/context/device-context";
-import VoiceAssistantWidget from "@/components/energy/voice-assistant-widget";
 import VoiceAssistant from "@/components/voice-control/voice-control";
 // Removed: import { EnergyConsumption } from "@/components/dashboard/energy-consumption"
 // Removed: import { UpcomingEvents } from "@/components/dashboard/upcoming-events"
@@ -106,12 +105,13 @@ const quotes: Quote[] = [
 
 export default function Dashboard() {
   const { theme, setTheme } = useTheme(); // Use useTheme hook
-  const { temperature, rooms, devices } = useDevices();
+  const { temperature, rooms, devices, refreshDevices  } = useDevices();
   const [energyUsage, setEnergyUsage] = useState(42);
   const [humidity, setHumidity] = useState(45);
   const [securityStatus, setSecurityStatus] = useState(100);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isLoading, setIsLoading] = useState(true);
+  const [overviewRefreshId, setOverviewRefreshId] = useState(0);
   const [deviceStatus, setDeviceStatus] = useState({
     livingRoomLights: true,
     kitchenLights: false,
@@ -131,6 +131,17 @@ export default function Dashboard() {
   const [quoteFade, setQuoteFade] = useState(true);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // Called after any QuickActions action completes successfully
+const handleQuickActionsAfter = async () => {
+  try {
+    await refreshDevices?.();              // re-fetch devices from context
+    setOverviewRefreshId((prev) => prev + 1); // trigger HomeOverview refresh effect
+  } catch (err) {
+    console.error("Failed to refresh home overview after quick action:", err);
+  }
+};
+
 
   // Simulate data loading
   useEffect(() => {
@@ -360,7 +371,7 @@ export default function Dashboard() {
   return (
     <div
       className={`dark min-h-screen bg-gradient-to-br from-black to-slate-900 text-slate-100 relative overflow-hidden`}
-    >
+    suppressHydrationWarning={true} >
       {/* Background particle effect */}
       <canvas
         ref={canvasRef}
@@ -395,7 +406,7 @@ export default function Dashboard() {
           {/* Sidebar */}
           <div className="col-span-12 md:col-span-3 lg:col-span-2">
             <Sidebar
-              temperature={temperature?.average ?? 0} // 👈 give a number
+              temperature={temperature?.average ?? 0} 
               securityStatus={securityStatus}
               energyUsage={energyUsage}
             />
@@ -407,11 +418,12 @@ export default function Dashboard() {
               {/* <VoiceAssistantWidget onLightChange={handleVoiceLightChange} /> */}
               <VoiceAssistant/>
               <HomeOverview
-                temperature={temperature?.average ?? 0} // 👈 give a number
+                temperature={temperature?.average ?? 0} 
                 energyUsage={energyUsage}
                 humidity={humidity}
                 deviceStatus={deviceStatus}
                 toggleDevice={toggleDevice}
+                refreshId={overviewRefreshId}
               />
 
               {/* Removed SecurityAlerts from here */}
@@ -429,7 +441,7 @@ export default function Dashboard() {
                 currentTime={currentTime}
               />
 
-              <QuickActions />
+              <QuickActions onAfterAction={handleQuickActionsAfter}/>
               <RoomStatus deviceStatus={deviceStatus} />
 
               {/* Security Status section moved here */}

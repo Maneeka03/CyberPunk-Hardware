@@ -44,7 +44,7 @@ export default function VoiceAssistant() {
   }, [cleanup]);
 
   const startListening = useCallback(() => {
-    // Check for speech recognition support
+  
     if (
       !("webkitSpeechRecognition" in window) &&
       !("SpeechRecognition" in window)
@@ -54,7 +54,7 @@ export default function VoiceAssistant() {
     }
 
     try {
-      cleanup(); // Clean up any existing recognition
+      cleanup(); 
 
       const SpeechRecognition =
         window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -354,10 +354,10 @@ export default function VoiceAssistant() {
         roomName === "room1" ||
         roomName == "Bedroom"
       ) {
-        url = "http://10.74.221.252:8888/Room1_apptoogle";
+        url = "http://localhost:8888/Room1_apptoogle";
         token = "W67hxfsn8BPTGbO5yzA9VgNFXmk1it*v";
       } else {
-        url = "http://10.74.221.252:8888/apptoogle";
+        url = "http://localhost:8888/apptoogle";
         token = "5G%6wtJuohaDKnOHbQzVTl*IA3ixgN8@";
       }
 
@@ -420,10 +420,10 @@ export default function VoiceAssistant() {
   );
 
   return (
-    <div className="w-full max-w-4xl p-3 mx-auto border shadow-lg bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-cyan-500/20 shadow-cyan-500/10 rounded-xl backdrop-blur-sm">
+    <div className="w-full max-w-4xl p-3 mx-auto border shadow-lg bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-cyan-500/20 shadow-cyan-500/10 rounded-xl backdrop-blur-sm" suppressHydrationWarning={true}>
       <div className="flex items-center space-x-3">
         {/* Voice Control Button */}
-        <button
+          <button
           onClick={toggleListening}
           disabled={isProcessing}
           className={`
@@ -434,7 +434,7 @@ export default function VoiceAssistant() {
                 : "bg-cyan-500/10 border-cyan-400/50 text-cyan-300 hover:bg-cyan-400/20 hover:shadow-lg hover:shadow-cyan-400/30"
             }
           `}
-          aria-label={isListening ? "Stop listening" : "Start listening"}
+          aria-label={isListening ? "Stop listening" : "Start listening"} 
         >
           {isListening ? (
             <>

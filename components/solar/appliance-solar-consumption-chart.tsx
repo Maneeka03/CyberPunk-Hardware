@@ -83,17 +83,17 @@ export default function ApplianceSolarConsumptionChart() {
         let res;
         if (timeRange === "day") {
           res = await axios.get<ApiResponseDaily>(
-            "http://10.74.221.58:8000/average-daily-consumption"
+            "http://localhost:8888/average-daily-consumption"
           );
           setApiData(res.data.average_daily_consumption || []);
         } else if (timeRange === "month") {
           res = await axios.get<ApiResponseMonthly>(
-            "http://10.74.221.58:8000/monthly-average-consumption"
+            "http://localhost:8888/monthly-average-consumption"
           );
           setApiData(res.data.monthly_average_consumption || []);
         } else if (timeRange === "year") {
           res = await axios.get<ApiResponseYearly>(
-            "http://10.74.221.58:8000/yearly-average-consumption"
+            "http://localhost:8888/yearly-average-consumption"
           );
           setApiData(res.data.yearly_average_consumption?.data || []);
         }

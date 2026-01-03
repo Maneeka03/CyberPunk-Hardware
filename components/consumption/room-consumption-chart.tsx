@@ -44,7 +44,7 @@ export default function RoomConsumptionChart() {
       try {
         const roomQuery = encodeURIComponent(room);
         const res = await fetch(
-          `http://10.74.221.58:8000/daily-consumption?rooms=${roomQuery}`
+          `http://localhost:8888/daily-consumption?rooms=${roomQuery}`
         );
         const json = await res.json();
 

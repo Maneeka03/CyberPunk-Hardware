@@ -83,7 +83,7 @@ export default function BillPredictionContent() {
   const fetchPrediction = async () => {
     try {
       setLoading(true);
-      const res = await axios.get("http://10.74.221.58:8000/predict");
+      const res = await axios.get("http://localhost:8888/predict");
       if (res.data.status === "success") {
         setBillData(res.data.daily_data);
       }
@@ -101,7 +101,7 @@ export default function BillPredictionContent() {
   const retrainModel = async () => {
     try {
       setRetraining(true);
-      await axios.post("http://10.74.221.58:8000/train-model");
+      await axios.post("http://localhost:8888/train-model");
 
       setTimeout(() => {
         setRetraining(false);

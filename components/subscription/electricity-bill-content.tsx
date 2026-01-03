@@ -64,7 +64,7 @@ export default function ElectricityBillContent() {
     const fetchMonthlyData = async () => {
       try {
         const response = await axios.get(
-          "http://10.74.221.58:8000/previous-year-total-consumption-by-month"
+          "http://localhost:8888/previous-year-total-consumption-by-month"
         );
 
         const bills: BillRecord[] = response.data.monthly_totals.map(

@@ -1,5 +1,3 @@
-
-
 // "use client";
 
 // import React, { useState } from "react";
@@ -7,7 +5,7 @@
 // import { Eye, EyeOff, Mail, User, Phone, Lock, Shield, CheckCircle, Upload, X } from "lucide-react";
 
 // // API endpoints
-// const API_BASE_URL = "http://10.74.221.252:8888";
+// const API_BASE_URL = "http://localhost:8888";
 // const SIGNUP_ENDPOINT = `${API_BASE_URL}/signup`;
 // const GENERATE_OTP_ENDPOINT = `${API_BASE_URL}/generateOTP`;
 // const VERIFY_OTP_ENDPOINT = `${API_BASE_URL}/OTPverify`;
@@ -124,10 +122,10 @@
 //         // Fixed: Using consistent field name as shown in your API test
 //         body: JSON.stringify({ Email: formData.email }),
 //       });
-      
+
 //       const responseText = await response.text();
 //       console.log("OTP Response:", responseText);
-      
+
 //       if (response.ok) {
 //         setOtpSent(true);
 //         setStep(2);
@@ -165,10 +163,10 @@
 //         // Fixed: Using consistent field name for OTP verification
 //         body: JSON.stringify({ verOTP: otp }),
 //       });
-      
+
 //       const responseText = await response.text();
 //       console.log("OTP Verification Response:", responseText);
-      
+
 //       if (response.ok) {
 //         let data;
 //         try {
@@ -177,7 +175,7 @@
 //           // If response is not JSON, treat as boolean
 //           data = responseText === "true" || responseText === true;
 //         }
-        
+
 //         if (data === true || data.success === true || responseText === "true") {
 //           setOtpVerified(true);
 //           setStep(3);
@@ -217,15 +215,15 @@
 //       if (formData.profile_pic) {
 //         formDataToSend.append("profile_pic", formData.profile_pic);
 //       }
-      
+
 //       const response = await fetch(SIGNUP_ENDPOINT, {
 //         method: "POST",
 //         body: formDataToSend,
 //       });
-      
+
 //       const responseText = await response.text();
 //       console.log("Signup Response:", responseText);
-      
+
 //       if (response.ok) {
 //         showToast("Sign Up Successful", "Your account has been created successfully!");
 //         setFormData({
@@ -590,15 +588,26 @@
 //   );
 // }
 
-
 "use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Mail, User, Phone, Lock, Shield, CheckCircle, Upload, X, Home } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Mail,
+  User,
+  Phone,
+  Lock,
+  Shield,
+  CheckCircle,
+  Upload,
+  X,
+  Home,
+} from "lucide-react";
 
 // API endpoints
-const API_BASE_URL = "http://10.74.221.252:8888";
+const API_BASE_URL = "http://localhost:8888";
 const SIGNUP_ENDPOINT = `${API_BASE_URL}/signup`;
 const GENERATE_OTP_ENDPOINT = `${API_BASE_URL}/generateOTP`;
 const VERIFY_OTP_ENDPOINT = `${API_BASE_URL}/OTPverify`;
@@ -621,11 +630,17 @@ export default function SignUpForm() {
   const [errors, setErrors] = useState({});
   const [profilePreview, setProfilePreview] = useState<string | null>(null);
 
-  const showToast = (title: string, description: string, variant: "default" | "destructive" = "default") => {
+  const showToast = (
+    title: string,
+    description: string,
+    variant: "default" | "destructive" = "default"
+  ) => {
     // Simple toast implementation
     const toast = document.createElement("div");
     toast.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 max-w-sm ${
-      variant === "destructive" ? "bg-red-500/90 text-white border border-red-400/30 backdrop-blur-sm" : "bg-emerald-500/90 text-white border border-emerald-400/30 backdrop-blur-sm"
+      variant === "destructive"
+        ? "bg-red-500/90 text-white border border-red-400/30 backdrop-blur-sm"
+        : "bg-emerald-500/90 text-white border border-emerald-400/30 backdrop-blur-sm"
     }`;
     toast.innerHTML = `
       <div class="font-semibold">${title}</div>
@@ -693,7 +708,10 @@ export default function SignUpForm() {
       newErrors.email = "Please enter a valid email address";
     }
     const phoneRegex = /^\d{10,15}$/;
-    if (formData.contact && !phoneRegex.test(formData.contact.replace(/\D/g, ""))) {
+    if (
+      formData.contact &&
+      !phoneRegex.test(formData.contact.replace(/\D/g, ""))
+    ) {
       newErrors.contact = "Please enter a valid phone number";
     }
     if (formData.password && formData.password.length < 6) {
@@ -711,19 +729,22 @@ export default function SignUpForm() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer R&2Bop#0Qcden9FS%$muODhv6ZHw31xj`,
+          Authorization: `Bearer R&2Bop#0Qcden9FS%$muODhv6ZHw31xj`,
         },
         // Fixed: Using consistent field name as shown in your API test
         body: JSON.stringify({ Email: formData.email }),
       });
-      
+
       const responseText = await response.text();
       console.log("OTP Response:", responseText);
-      
+
       if (response.ok) {
         setOtpSent(true);
         setStep(2);
-        showToast("OTP Sent", "A one-time password has been sent to your email.");
+        showToast(
+          "OTP Sent",
+          "A one-time password has been sent to your email."
+        );
       } else {
         let errorMessage = "Failed to send OTP.";
         try {
@@ -736,7 +757,11 @@ export default function SignUpForm() {
       }
     } catch (error) {
       console.error("OTP Generation Error:", error);
-      showToast("Server Connection Error", "Unable to connect to the server. Please check if the API server is running.", "destructive");
+      showToast(
+        "Server Connection Error",
+        "Unable to connect to the server. Please check if the API server is running.",
+        "destructive"
+      );
     } finally {
       setLoading(false);
     }
@@ -753,15 +778,15 @@ export default function SignUpForm() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer LYgWqUhly3MVwIDmxbBZtTA#p9*PEHJ8`
+          Authorization: `Bearer LYgWqUhly3MVwIDmxbBZtTA#p9*PEHJ8`,
         },
         // Fixed: Using consistent field name for OTP verification
         body: JSON.stringify({ verOTP: otp }),
       });
-      
+
       const responseText = await response.text();
       console.log("OTP Verification Response:", responseText);
-      
+
       if (response.ok) {
         let data;
         try {
@@ -770,11 +795,14 @@ export default function SignUpForm() {
           // If response is not JSON, treat as boolean
           data = responseText === "true" || responseText === true;
         }
-        
+
         if (data === true || data.success === true || responseText === "true") {
           setOtpVerified(true);
           setStep(3);
-          showToast("OTP Verified", "OTP successfully verified. You can now complete signup.");
+          showToast(
+            "OTP Verified",
+            "OTP successfully verified. You can now complete signup."
+          );
         } else {
           showToast("Error", "Invalid OTP.", "destructive");
         }
@@ -790,7 +818,11 @@ export default function SignUpForm() {
       }
     } catch (error) {
       console.error("OTP Verification Error:", error);
-      showToast("Server Connection Error", "Unable to connect to the server.", "destructive");
+      showToast(
+        "Server Connection Error",
+        "Unable to connect to the server.",
+        "destructive"
+      );
     } finally {
       setLoading(false);
     }
@@ -810,21 +842,24 @@ export default function SignUpForm() {
       if (formData.profile_pic) {
         formDataToSend.append("profile_pic", formData.profile_pic);
       }
-      
+
       const response = await fetch(SIGNUP_ENDPOINT, {
         method: "POST",
         body: formDataToSend,
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer eAg09@C$tPn4vJWZ&I6XKcL%Tw53kzxr`
+          Authorization: `Bearer eAg09@C$tPn4vJWZ&I6XKcL%Tw53kzxr`,
         },
       });
-      
+
       const responseText = await response.text();
       console.log("Signup Response:", responseText);
-      
+
       if (response.ok) {
-        showToast("Sign Up Successful", "Your account has been created successfully!");
+        showToast(
+          "Sign Up Successful",
+          "Your account has been created successfully!"
+        );
         setFormData({
           username: "",
           userID: "",
@@ -850,7 +885,11 @@ export default function SignUpForm() {
       }
     } catch (error) {
       console.error("Signup Error:", error);
-      showToast("Server Connection Error", "Unable to connect to the server.", "destructive");
+      showToast(
+        "Server Connection Error",
+        "Unable to connect to the server.",
+        "destructive"
+      );
     } finally {
       setLoading(false);
     }
@@ -859,15 +898,45 @@ export default function SignUpForm() {
   const renderStepIndicator = () => (
     <div className="flex items-center justify-center mb-6">
       <div className="flex items-center space-x-4">
-        <div className={`flex items-center justify-center w-8 h-8 rounded-full border ${step >= 1 ? "bg-blue-500 text-white border-blue-400 shadow-lg shadow-blue-500/25" : "bg-slate-700 text-slate-400 border-slate-600"}`}>
+        <div
+          className={`flex items-center justify-center w-8 h-8 rounded-full border ${
+            step >= 1
+              ? "bg-blue-500 text-white border-blue-400 shadow-lg shadow-blue-500/25"
+              : "bg-slate-700 text-slate-400 border-slate-600"
+          }`}
+        >
           {step > 1 ? <CheckCircle className="w-5 h-5" /> : "1"}
         </div>
-        <div className={`h-px w-16 ${step >= 2 ? "bg-gradient-to-r from-blue-500 to-cyan-400" : "bg-slate-600"}`}></div>
-        <div className={`flex items-center justify-center w-8 h-8 rounded-full border ${step >= 2 ? "bg-blue-500 text-white border-blue-400 shadow-lg shadow-blue-500/25" : "bg-slate-700 text-slate-400 border-slate-600"}`}>
+        <div
+          className={`h-px w-16 ${
+            step >= 2
+              ? "bg-gradient-to-r from-blue-500 to-cyan-400"
+              : "bg-slate-600"
+          }`}
+        ></div>
+        <div
+          className={`flex items-center justify-center w-8 h-8 rounded-full border ${
+            step >= 2
+              ? "bg-blue-500 text-white border-blue-400 shadow-lg shadow-blue-500/25"
+              : "bg-slate-700 text-slate-400 border-slate-600"
+          }`}
+        >
           {step > 2 ? <CheckCircle className="w-5 h-5" /> : "2"}
         </div>
-        <div className={`h-px w-16 ${step >= 3 ? "bg-gradient-to-r from-blue-500 to-cyan-400" : "bg-slate-600"}`}></div>
-        <div className={`flex items-center justify-center w-8 h-8 rounded-full border ${step >= 3 ? "bg-blue-500 text-white border-blue-400 shadow-lg shadow-blue-500/25" : "bg-slate-700 text-slate-400 border-slate-600"}`}>
+        <div
+          className={`h-px w-16 ${
+            step >= 3
+              ? "bg-gradient-to-r from-blue-500 to-cyan-400"
+              : "bg-slate-600"
+          }`}
+        ></div>
+        <div
+          className={`flex items-center justify-center w-8 h-8 rounded-full border ${
+            step >= 3
+              ? "bg-blue-500 text-white border-blue-400 shadow-lg shadow-blue-500/25"
+              : "bg-slate-700 text-slate-400 border-slate-600"
+          }`}
+        >
           {step > 3 ? <CheckCircle className="w-5 h-5" /> : "3"}
         </div>
       </div>
@@ -889,7 +958,9 @@ export default function SignUpForm() {
             <div className="p-2 border rounded-lg bg-blue-500/20 border-blue-500/30">
               <Home className="w-6 h-6 text-blue-400" />
             </div>
-            <span className="text-sm font-medium text-blue-400">Smart Home Setup</span>
+            <span className="text-sm font-medium text-blue-400">
+              Smart Home Setup
+            </span>
           </div>
           <h1 className="text-3xl font-bold text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 bg-clip-text">
             Create Account
@@ -909,7 +980,12 @@ export default function SignUpForm() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {/* Username */}
                   <div className="space-y-2">
-                    <label htmlFor="username" className="text-sm font-medium text-slate-200">Username</label>
+                    <label
+                      htmlFor="username"
+                      className="text-sm font-medium text-slate-200"
+                    >
+                      Username
+                    </label>
                     <div className="relative">
                       <User className="absolute w-4 h-4 text-blue-400 transform -translate-y-1/2 left-3 top-1/2" />
                       <input
@@ -917,17 +993,30 @@ export default function SignUpForm() {
                         type="text"
                         placeholder="John Doe"
                         value={formData.username}
-                        onChange={(e) => handleInputChange("username", e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("username", e.target.value)
+                        }
                         className={`w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-800/50 text-slate-100 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400 focus:bg-slate-800/70 transition-all duration-200 ${
-                          (errors as any).username ? "border-red-500" : "border-slate-600"
+                          (errors as any).username
+                            ? "border-red-500"
+                            : "border-slate-600"
                         }`}
                       />
                     </div>
-                    {(errors as any).username && <p className="text-sm text-red-400">{(errors as any).username}</p>}
+                    {(errors as any).username && (
+                      <p className="text-sm text-red-400">
+                        {(errors as any).username}
+                      </p>
+                    )}
                   </div>
                   {/* User ID */}
                   <div className="space-y-2">
-                    <label htmlFor="userid" className="text-sm font-medium text-slate-200">User ID</label>
+                    <label
+                      htmlFor="userid"
+                      className="text-sm font-medium text-slate-200"
+                    >
+                      User ID
+                    </label>
                     <div className="relative">
                       <User className="absolute w-4 h-4 text-blue-400 transform -translate-y-1/2 left-3 top-1/2" />
                       <input
@@ -935,18 +1024,31 @@ export default function SignUpForm() {
                         type="text"
                         placeholder="johndoe123"
                         value={formData.userID}
-                        onChange={(e) => handleInputChange("userID", e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("userID", e.target.value)
+                        }
                         className={`w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-800/50 text-slate-100 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400 focus:bg-slate-800/70 transition-all duration-200 ${
-                          (errors as any).userID ? "border-red-500" : "border-slate-600"
+                          (errors as any).userID
+                            ? "border-red-500"
+                            : "border-slate-600"
                         }`}
                       />
                     </div>
-                    {(errors as any).userID && <p className="text-sm text-red-400">{(errors as any).userID}</p>}
+                    {(errors as any).userID && (
+                      <p className="text-sm text-red-400">
+                        {(errors as any).userID}
+                      </p>
+                    )}
                   </div>
                 </div>
                 {/* Email */}
                 <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-slate-200">Email Address</label>
+                  <label
+                    htmlFor="email"
+                    className="text-sm font-medium text-slate-200"
+                  >
+                    Email Address
+                  </label>
                   <div className="relative">
                     <Mail className="absolute w-4 h-4 text-blue-400 transform -translate-y-1/2 left-3 top-1/2" />
                     <input
@@ -954,17 +1056,30 @@ export default function SignUpForm() {
                       type="email"
                       placeholder="john@example.com"
                       value={formData.email}
-                      onChange={(e) => handleInputChange("email", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("email", e.target.value)
+                      }
                       className={`w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-800/50 text-slate-100 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400 focus:bg-slate-800/70 transition-all duration-200 ${
-                        (errors as any).email ? "border-red-500" : "border-slate-600"
+                        (errors as any).email
+                          ? "border-red-500"
+                          : "border-slate-600"
                       }`}
                     />
                   </div>
-                  {(errors as any).email && <p className="text-sm text-red-400">{(errors as any).email}</p>}
+                  {(errors as any).email && (
+                    <p className="text-sm text-red-400">
+                      {(errors as any).email}
+                    </p>
+                  )}
                 </div>
                 {/* Contact */}
                 <div className="space-y-2">
-                  <label htmlFor="contact" className="text-sm font-medium text-slate-200">Contact Number</label>
+                  <label
+                    htmlFor="contact"
+                    className="text-sm font-medium text-slate-200"
+                  >
+                    Contact Number
+                  </label>
                   <div className="relative">
                     <Phone className="absolute w-4 h-4 text-blue-400 transform -translate-y-1/2 left-3 top-1/2" />
                     <input
@@ -972,17 +1087,30 @@ export default function SignUpForm() {
                       type="tel"
                       placeholder="7897897891"
                       value={formData.contact}
-                      onChange={(e) => handleInputChange("contact", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("contact", e.target.value)
+                      }
                       className={`w-full pl-10 pr-4 py-2 border rounded-lg bg-slate-800/50 text-slate-100 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400 focus:bg-slate-800/70 transition-all duration-200 ${
-                        (errors as any).contact ? "border-red-500" : "border-slate-600"
+                        (errors as any).contact
+                          ? "border-red-500"
+                          : "border-slate-600"
                       }`}
                     />
                   </div>
-                  {(errors as any).contact && <p className="text-sm text-red-400">{(errors as any).contact}</p>}
+                  {(errors as any).contact && (
+                    <p className="text-sm text-red-400">
+                      {(errors as any).contact}
+                    </p>
+                  )}
                 </div>
                 {/* Password */}
                 <div className="space-y-2">
-                  <label htmlFor="password" className="text-sm font-medium text-slate-200">Password</label>
+                  <label
+                    htmlFor="password"
+                    className="text-sm font-medium text-slate-200"
+                  >
+                    Password
+                  </label>
                   <div className="relative">
                     <Lock className="absolute w-4 h-4 text-blue-400 transform -translate-y-1/2 left-3 top-1/2" />
                     <input
@@ -990,9 +1118,13 @@ export default function SignUpForm() {
                       type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
                       value={formData.password}
-                      onChange={(e) => handleInputChange("password", e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("password", e.target.value)
+                      }
                       className={`w-full pl-10 pr-10 py-2 border rounded-lg bg-slate-800/50 text-slate-100 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400 focus:bg-slate-800/70 transition-all duration-200 ${
-                        (errors as any).password ? "border-red-500" : "border-slate-600"
+                        (errors as any).password
+                          ? "border-red-500"
+                          : "border-slate-600"
                       }`}
                     />
                     <button
@@ -1000,14 +1132,24 @@ export default function SignUpForm() {
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute text-blue-400 transition-colors duration-200 transform -translate-y-1/2 right-3 top-1/2 hover:text-cyan-300"
                     >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {showPassword ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
                     </button>
                   </div>
-                  {(errors as any).password && <p className="text-sm text-red-400">{(errors as any).password}</p>}
+                  {(errors as any).password && (
+                    <p className="text-sm text-red-400">
+                      {(errors as any).password}
+                    </p>
+                  )}
                 </div>
                 {/* Profile Picture Upload */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-slate-200">Profile Picture (Optional)</label>
+                  <label className="text-sm font-medium text-slate-200">
+                    Profile Picture (Optional)
+                  </label>
                   <div className="flex items-center space-x-4">
                     {profilePreview ? (
                       <div className="relative">
@@ -1043,7 +1185,9 @@ export default function SignUpForm() {
                       >
                         Choose Photo
                       </label>
-                      <p className="mt-1 text-xs text-slate-400">Max 5MB, JPG/PNG</p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        Max 5MB, JPG/PNG
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -1074,13 +1218,21 @@ export default function SignUpForm() {
                   <div className="p-3 mx-auto border rounded-full bg-blue-500/20 border-blue-400/30 w-fit">
                     <Shield className="w-8 h-8 text-blue-400" />
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-100">Verify Your Email</h3>
+                  <h3 className="text-lg font-semibold text-slate-100">
+                    Verify Your Email
+                  </h3>
                   <p className="text-sm text-slate-300">
-                    We've sent a 6-digit code to <strong className="text-blue-400">{formData.email}</strong>
+                    We've sent a 6-digit code to{" "}
+                    <strong className="text-blue-400">{formData.email}</strong>
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="otp" className="text-sm font-medium text-slate-200">Enter OTP</label>
+                  <label
+                    htmlFor="otp"
+                    className="text-sm font-medium text-slate-200"
+                  >
+                    Enter OTP
+                  </label>
                   <input
                     id="otp"
                     type="text"
@@ -1127,7 +1279,9 @@ export default function SignUpForm() {
                   <div className="p-3 mx-auto border rounded-full bg-emerald-500/20 border-emerald-400/30 w-fit">
                     <CheckCircle className="w-8 h-8 text-emerald-400" />
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-100">Almost Done!</h3>
+                  <h3 className="text-lg font-semibold text-slate-100">
+                    Almost Done!
+                  </h3>
                   <p className="text-sm text-slate-300">
                     Review your information and complete registration
                   </p>
@@ -1140,25 +1294,35 @@ export default function SignUpForm() {
                         alt="Profile"
                         className="object-cover w-12 h-12 border-2 rounded-full shadow-lg border-blue-400/50 shadow-blue-500/25"
                       />
-                      <span className="text-sm font-medium text-slate-200">Profile Picture Added</span>
+                      <span className="text-sm font-medium text-slate-200">
+                        Profile Picture Added
+                      </span>
                     </div>
                   )}
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-slate-400">Username:</span>
-                      <p className="font-medium text-slate-200">{formData.username}</p>
+                      <p className="font-medium text-slate-200">
+                        {formData.username}
+                      </p>
                     </div>
                     <div>
                       <span className="text-slate-400">User ID:</span>
-                      <p className="font-medium text-slate-200">{formData.userID}</p>
+                      <p className="font-medium text-slate-200">
+                        {formData.userID}
+                      </p>
                     </div>
                     <div>
                       <span className="text-slate-400">Email:</span>
-                      <p className="font-medium text-blue-400">{formData.email}</p>
+                      <p className="font-medium text-blue-400">
+                        {formData.email}
+                      </p>
                     </div>
                     <div>
                       <span className="text-slate-400">Contact:</span>
-                      <p className="font-medium text-slate-200">{formData.contact}</p>
+                      <p className="font-medium text-slate-200">
+                        {formData.contact}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -1194,7 +1358,10 @@ export default function SignUpForm() {
           </div>
           <div className="text-sm text-center text-slate-400">
             Already have an account?{" "}
-            <Link href="/login" className="font-medium text-blue-400 underline transition-colors duration-200 hover:text-cyan-300">
+            <Link
+              href="/login"
+              className="font-medium text-blue-400 underline transition-colors duration-200 hover:text-cyan-300"
+            >
               Sign in here
             </Link>
           </div>

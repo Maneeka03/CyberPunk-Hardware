@@ -16,7 +16,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
 import { fmtKwh } from "./utils";
 import { Fuel as Funnel } from "lucide-react";
 
@@ -41,8 +45,8 @@ export default function LiveRoomChart() {
 
     const wsUrl =
       room === "Living Room"
-        ? "ws://10.74.221.58:8000/ws/Hall_light"
-        : "ws://10.74.221.58:8000/ws/room_light";
+        ? "ws://localhost:8888/ws/Hall_light"
+        : "ws://localhost:8888/ws/room_light";
 
     setData([]); // clear previous data
     wsRef.current = new WebSocket(wsUrl);
@@ -50,11 +54,14 @@ export default function LiveRoomChart() {
     wsRef.current.onmessage = (event) => {
       try {
         const parsed: WSData = JSON.parse(event.data);
-        const timeLabel = new Date(parsed.timestamp).toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        });
+        const timeLabel = new Date(parsed.timestamp).toLocaleTimeString(
+          "en-US",
+          {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          }
+        );
 
         setData((prev) => {
           const newData = [...prev, { label: timeLabel, kwh: parsed.power }];
@@ -93,12 +100,36 @@ export default function LiveRoomChart() {
         className="h-[320px] w-full"
       >
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ left: 8, right: 8, top: 8, bottom: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" className="stroke-slate-700/40" />
-            <XAxis dataKey="label" tick={{ fill: "currentColor" }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fill: "currentColor" }} tickLine={false} axisLine={false} width={56} tickFormatter={fmtKwh} />
+          <LineChart
+            data={data}
+            margin={{ left: 8, right: 8, top: 8, bottom: 8 }}
+          >
+            <CartesianGrid
+              strokeDasharray="3 3"
+              className="stroke-slate-700/40"
+            />
+            <XAxis
+              dataKey="label"
+              tick={{ fill: "currentColor" }}
+              tickLine={false}
+              axisLine={false}
+            />
+            <YAxis
+              tick={{ fill: "currentColor" }}
+              tickLine={false}
+              axisLine={false}
+              width={56}
+              tickFormatter={fmtKwh}
+            />
             <ChartTooltip content={<ChartTooltipContent />} />
-            <Line type="monotone" dataKey="kwh" name="Power" stroke="var(--color-room)" strokeWidth={2} dot={false} />
+            <Line
+              type="monotone"
+              dataKey="kwh"
+              name="Power"
+              stroke="var(--color-room)"
+              strokeWidth={2}
+              dot={false}
+            />
           </LineChart>
         </ResponsiveContainer>
       </ChartContainer>

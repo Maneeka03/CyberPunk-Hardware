@@ -10,8 +10,7 @@ import { SecurityAlerts } from "@/components/dashboard/security-alerts";
 import { DailyInsight } from "@/components/dashboard/daily-insight";
 import { QuickActions } from "@/components/dashboard/quick-actions";
 import { RoomStatus } from "@/components/dashboard/room-status";
-import { useDevices } from "./components/context/device-context"; 
-
+import { useDevices } from "./components/context/device-context";
 
 interface Quote {
   text: string;
@@ -29,7 +28,7 @@ interface Quote {
 
 export default function Dashboard() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const { temperature, rooms, devices } = useDevices ();
+  const { temperature, rooms, devices } = useDevices();
   const [energyUsage, setEnergyUsage] = useState(42);
   const [humidity, setHumidity] = useState(45);
   const [securityStatus] = useState(100);
@@ -74,7 +73,6 @@ export default function Dashboard() {
   // Simulate changing data
   useEffect(() => {
     const interval = setInterval(() => {
-      
       setEnergyUsage(Math.floor(Math.random() * 20) + 35);
       setHumidity(Math.floor(Math.random() * 5) + 43);
     }, 5000);
@@ -98,7 +96,7 @@ export default function Dashboard() {
       const newWeather =
         weatherOptions[Math.floor(Math.random() * weatherOptions.length)];
       setOutsideWeather(newWeather);
-    }, 15000); // Change outside conditions every 15 seconds
+    }, 15000); 
 
     return () => clearInterval(interval);
   }, []);
@@ -239,24 +237,22 @@ export default function Dashboard() {
           {/* Sidebar */}
           <div className="col-span-12 md:col-span-3 lg:col-span-2">
             <Sidebar
-  temperature={temperature?.average ?? 0}  // 👈 give a number
-  securityStatus={securityStatus}
-  energyUsage={energyUsage}
-/>
-
+              temperature={temperature?.average ?? 0}
+              securityStatus={securityStatus}
+              energyUsage={energyUsage}
+            />
           </div>
 
           {/* Main dashboard */}
           <div className="col-span-12 md:col-span-9 lg:col-span-7">
             <div className="grid gap-6">
               <HomeOverview
-  temperature={temperature?.average ?? 0}  // 👈 give a number
-  energyUsage={energyUsage}
-  humidity={humidity}
-  deviceStatus={deviceStatus}
-  toggleDevice={toggleDevice}
-/>
-
+                temperature={temperature?.average ?? 0}
+                energyUsage={energyUsage}
+                humidity={humidity}
+                deviceStatus={deviceStatus}
+                toggleDevice={toggleDevice}
+              />
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <SecurityAlerts

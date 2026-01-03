@@ -12,6 +12,7 @@ import {
   Speaker,
   Plus,
   Wind,
+  UnfoldVertical,
   type LucideIcon,
 } from "lucide-react";
 
@@ -46,25 +47,27 @@ interface Device {
     | "fan"
     | "window"
     | "door"
-    | "thermostat"
-    | "tv"
-    | "coffeeMaker"
-    | "speaker"
-    | "ac";
+    // | "thermostat"
+    // | "tv"
+    // | "coffeeMaker"
+    // | "speaker"
+    // | "ac"
+    | "roof";
   location: string;
   status: boolean;
 }
 
 const deviceIcons: Record<Device["type"], LucideIcon> = {
-  ac: Wind,
+  // ac: Wind,
   light: Lightbulb,
   fan: Fan,
   window: Maximize,
   door: DoorOpen,
-  thermostat: Thermometer,
-  tv: Tv,
-  coffeeMaker: Coffee,
-  speaker: Speaker,
+  // thermostat: Thermometer,
+  // tv: Tv,
+  // coffeeMaker: Coffee,
+  // speaker: Speaker,
+  roof: UnfoldVertical ,
 };
 
 interface DeviceCardProps {
@@ -73,7 +76,7 @@ interface DeviceCardProps {
 }
 
 function DeviceCard({ device, onToggle }: DeviceCardProps) {
-  const Icon = deviceIcons[device.type];
+  const Icon = deviceIcons[device.type.toLowerCase() as Device["type"]] ?? Lightbulb;
   const cardClasses = device.status
     ? "bg-cyan-900/50 border-cyan-500/50"
     : "bg-slate-900/50 border-slate-700/50";
@@ -97,6 +100,7 @@ function DeviceCard({ device, onToggle }: DeviceCardProps) {
       <CardContent className="p-4 flex flex-col items-center justify-center h-full">
         <div className="mb-3">
           <Icon className={getIconClasses()} />
+
         </div>
         <div className="text-lg font-semibold text-slate-100 mb-1">
           {device.name}

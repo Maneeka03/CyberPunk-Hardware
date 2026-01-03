@@ -1,5 +1,6 @@
 "use client";
 
+
 import { Home, RefreshCw, Thermometer, PlugZap, Umbrella } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -8,11 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MetricCard } from "./metric-card";
 import { DevicesSection } from "./devices-section";
 import ApplianceConsumptionChart from "../consumption/appliance-consumption-chart"; // 👈 import your chart
+import { useEffect } from "react";
 
 interface HomeOverviewProps {
   temperature: number;
   energyUsage: number;
   humidity: number;
+  refreshId: number;
   deviceStatus: {
     livingRoomLights: boolean;
     kitchenLights: boolean;
@@ -25,10 +28,21 @@ interface HomeOverviewProps {
 }
 
 export function HomeOverview({
+  // destructure all props explicitly
   temperature,
   energyUsage,
   humidity,
+  refreshId,
+  deviceStatus,
+  toggleDevice,
 }: HomeOverviewProps) {
+
+  useEffect(() => {
+    // This effect runs whenever refreshId changes
+    // (after QuickActions triggers a refresh)
+    // You can add extra logic here if needed (e.g., recompute things)
+    // console.log("HomeOverview refresh triggered by refreshId:", refreshId);
+  }, [refreshId]);
   return (
     <Card className="bg-slate-900/50 border-slate-700/50 backdrop-blur-sm overflow-hidden">
       <CardHeader className="border-b border-slate-700/50 pb-3">

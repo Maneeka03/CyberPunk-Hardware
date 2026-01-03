@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -6,7 +5,7 @@ import * as React from "react";
 interface Device {
   id: string;
   name: string;
-  type: "light" | "fan" | "window" | "door" | "tv";
+  type: "light" | "fan" | "window" | "door" | "tv" | "roof";
   location: string;
   status: boolean;
 }
@@ -63,7 +62,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
     try {
       // --- Living Room API ---
       const livingResponse = await fetch(
-        "http://10.74.221.252:8888/Applicances_data",
+        "http://localhost:8888/Applicances_data",
         {
           method: "GET",
           headers: {
@@ -88,6 +87,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
           else if (lowerKey.includes("door")) deviceType = "door";
           else if (lowerKey.includes("window")) deviceType = "window";
           else if (lowerKey.includes("tv")) deviceType = "tv";
+          else if (lowerKey.includes("roof")) deviceType = "roof";
           else deviceType = "light";
 
           const statusValue = value?.Condition;
@@ -106,7 +106,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
 
       // --- Bedroom API ---
       // const bedroomResponse = await fetch(
-      //   "http://10.74.221.252:8888/Room1_Applicances_data",
+      //   "http://localhost:8888/Room1_Applicances_data",
       //   {
       //     method: "GET",
       //     headers: {
@@ -147,12 +147,12 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
       //   }
       // );
       const bedroomResponse = await fetch(
-        "http://10.74.221.252:8888/Room1_Applicances_data", // ✅ local endpoint
+        "http://localhost:8888/Room1_Applicances_data", 
         {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer ApMaXzcFoSvjB*&KlGP0CTtsR#H4N8m7", // ✅ no template literal
+            Authorization: "Bearer ApMaXzcFoSvjB*&KlGP0CTtsR#H4N8m7",
           },
         }
       );
@@ -172,8 +172,8 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
           else if (lowerKey.includes("door")) deviceType = "door";
           else if (lowerKey.includes("window")) deviceType = "window";
           else if (lowerKey.includes("tv")) deviceType = "tv";
+          else if (lowerKey.includes("roof")) deviceType = "roof";
 
-          // ✅ Fix: use correct lowercase property
           const statusValue = value?.condition;
 
           const status =
@@ -201,33 +201,90 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
     await fetchDevices();
   }, [fetchDevices]);
 
-  React.useEffect(() => {
-    async function fetchTemperature() {
-      try {
-        const response = await fetch("http://10.74.221.252:8888/tempAverage", {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer jcN0tgGXS7JUiv*dxeAaP5uokRsIpmZD`,
-          },
-        });
-        if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+  // React.useEffect(() => {
+  //   async function fetchTemperature() {
+  //     try {
+  //       const response = await fetch("http://localhost:8888/tempAverage", {
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //           Authorization: `Bearer jcN0tgGXS7JUiv*dxeAaP5uokRsIpmZD`,
+  //         },
+  //       });
+  //       if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
 
-        const data = await response.json();
-        console.log("sonu", data);
-        setTemperature({
-          average: data[0],
-          sunrise: data[1],
-          sunset: data[2],
-        });
-      } catch (err) {
-        console.error("Failed to fetch temperature:", err);
-      }
-    }
+  //       const data = await response.json();
+  //       setTemperature({
+  //         average: data[0],
+  //         sunrise: data[1],
+  //         sunset: data[2],
+  //       });
+  //     } catch (err) {
+  //       console.error("Failed to fetch temperature:", err);
+  //     }
+  //   }
 
-    fetchTemperature();
-  }, []);
+  //   fetchTemperature();
+  // }, []);
 
   // Use the extracted fetchDevices function
+  
+  React.useEffect(() => {
+  async function fetchTemperature() {
+    try {
+      const response = await fetch("http://localhost:8888/tempAverage", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer jcN0tgGXS7JUiv*dxeAaP5uokRsIpmZD`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("tempAverage API raw response:", data);
+
+      // ❕ If backend returns null → just keep temperature as null and exit
+      if (data == null) {
+        // No data available yet
+        setTemperature(null);
+        return;
+      }
+
+      // ✅ Case 1: array like [avg, sunrise, sunset]
+      if (Array.isArray(data) && data.length >= 3) {
+        setTemperature({
+          average: Number(data[0]) ?? 0,
+          sunrise: String(data[1] ?? ""),
+          sunset: String(data[2] ?? ""),
+        });
+      }
+      // ✅ Case 2: object like { average, sunrise, sunset }
+      else if (typeof data === "object") {
+        setTemperature({
+          average: Number((data as any).average ?? 0),
+          sunrise: String((data as any).sunrise ?? ""),
+          sunset: String((data as any).sunset ?? ""),
+        });
+      } else {
+        // Still unexpected, but don't spam logs
+        console.warn("Unexpected temperature format:", data);
+        setTemperature(null);
+      }
+    } catch (err) {
+      console.error("Failed to fetch temperature:", err);
+      setTemperature(null);
+    }
+  }
+
+  fetchTemperature();
+}, []);
+
+
+
+
+
   React.useEffect(() => {
     fetchDevices();
   }, [fetchDevices]);
@@ -267,12 +324,12 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
       if (!device) return;
 
       // Default to device-based endpoint
-      let endpoint = "http://10.74.221.252:8888/apptoogle";
+      let endpoint = "http://localhost:8888/apptoogle";
       let authToken = "5G%6wtJuohaDKnOHbQzVTl*IA3ixgN8@";
 
       // If device is tied to a room, use the room endpoint
       if (device.location === "Bedroom") {
-        endpoint = "http://10.74.221.252:8888/Room1_apptoogle";
+        endpoint = "http://localhost:8888/Room1_apptoogle";
         authToken = "W67hxfsn8BPTGbO5yzA9VgNFXmk1it*v";
       }
 

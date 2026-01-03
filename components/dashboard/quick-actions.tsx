@@ -102,7 +102,7 @@ function ActionButton({
 
 // API endpoints and tokens configuration
 const API_CONFIG = {
-  baseUrl: "http://10.74.221.252:8888",
+  baseUrl: "http://localhost:8888",
   livingRoom: {
     dataEndpoint: "/Applicances_data",
     toggleEndpoint: "/apptoogle",
@@ -117,7 +117,10 @@ const API_CONFIG = {
   },
 };
 
-export function QuickActions() {
+interface QuickActionsProps {
+  onAfterAction?: () => void; // parent can pass a function to refresh HomeOverview
+}
+export function QuickActions({ onAfterAction }: QuickActionsProps) {
   const [loadingStates, setLoadingStates] = useState<Record<string, boolean>>(
     {}
   );
@@ -227,6 +230,7 @@ export function QuickActions() {
         "success",
         `Successfully locked ${doorsToLock} door${doorsToLock > 1 ? "s" : ""}`
       );
+      onAfterAction?.();
     } catch (error) {
       console.error("Error locking doors:", error);
       showFeedback("error", "Failed to lock doors. Please try again.");
@@ -278,6 +282,7 @@ export function QuickActions() {
           lightsToTurnOff > 1 ? "s" : ""
         }`
       );
+      onAfterAction?.();
     } catch (error) {
       console.error("Error turning off lights:", error);
       showFeedback("error", "Failed to turn off lights. Please try again.");
@@ -329,6 +334,7 @@ export function QuickActions() {
           lightsToTurnOn > 1 ? "s" : ""
         }`
       );
+      onAfterAction?.();
     } catch (error) {
       console.error("Error turning on lights:", error);
       showFeedback("error", "Failed to turn on lights. Please try again.");
@@ -376,6 +382,7 @@ export function QuickActions() {
           appliancesCount > 1 ? "s" : ""
         }`
       );
+      onAfterAction?.();
     } catch (error) {
       console.error("Error turning off all appliances:", error);
       showFeedback("error", "Failed to turn off appliances. Please try again.");

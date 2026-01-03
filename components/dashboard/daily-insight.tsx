@@ -53,17 +53,18 @@ export function DailyInsight({
 
         const res = await fetch(url);
         const data = await res.json();
+        console.log(data);
         console.log("Weather data:", data);
 
         if (data.current) {
-          setOutsideTemperature(Math.round(data.current.temp_c));
+          setOutsideTemperature(Math.round(data.current.temp_f));
           setOutsideWeather(data.current.condition.text);
         }
 
         if (data.forecast?.forecastday?.[0]?.hour) {
           const targetHour =
             currentTime.getHours() + 2 > 23 ? 0 : currentTime.getHours() + 2;
-          const forecast = data.forecast.forecastday[0].hour[targetHour];
+          const forecast = data.forecast.forecastday[0].hour[0];
           setForecastTemperature(Math.round(forecast.temp_c));
           setForecastWeather(forecast.condition.text);
         }
