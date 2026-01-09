@@ -43,10 +43,6 @@ interface Device {
     | "fan"
     | "window"
     | "door"
-    | "thermostat"
-    | "tv"
-    | "coffeeMaker"
-    | "speaker";
   location: string;
   status: boolean;
 }
@@ -55,11 +51,7 @@ const deviceIcons: Record<Device["type"], LucideIcon> = {
   light: Lightbulb,
   fan: Fan,
   window: Maximize,
-  door: DoorOpen,
-  thermostat: Thermometer,
-  tv: Tv,
-  coffeeMaker: Coffee,
-  speaker: Speaker,
+  door: DoorOpen
 };
 
 interface AddDeviceToRoomDialogProps {

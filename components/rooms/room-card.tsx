@@ -8,6 +8,7 @@ import {
   Tv,
   Coffee,
   Speaker,
+  HelpCircle,
   type LucideIcon,
 } from "lucide-react";
 
@@ -25,10 +26,6 @@ interface Device {
     | "fan"
     | "window"
     | "door"
-    | "thermostat"
-    | "tv"
-    | "coffeeMaker"
-    | "speaker";
   location: string;
   status: boolean; // true for on/open, false for off/closed
 }
@@ -38,10 +35,6 @@ const deviceIcons: Record<Device["type"], LucideIcon> = {
   fan: Fan,
   window: Maximize,
   door: DoorOpen,
-  thermostat: Thermometer,
-  tv: Tv,
-  coffeeMaker: Coffee,
-  speaker: Speaker,
 };
 
 interface RoomCardProps {
@@ -64,6 +57,8 @@ export function RoomCard({
   onToggleDevice,
   onAddDeviceToRoom,
 }: RoomCardProps) {
+  
+
   return (
     <Card className="bg-slate-900/50 border-slate-700/50 backdrop-blur-sm">
       <CardHeader className="pb-2 flex flex-row items-center justify-between">
@@ -90,7 +85,9 @@ export function RoomCard({
             </p>
           ) : (
             room.devices.map((device) => {
-              const Icon = deviceIcons[device.type];
+              // const Icon = deviceIcons[device.type];
+              const Icon =
+    deviceIcons[device.type as keyof typeof deviceIcons] ?? HelpCircle;
               const cardClasses = device.status
                 ? "bg-cyan-900/50 border-cyan-500/50"
                 : "bg-slate-800/50 border-slate-700/50";

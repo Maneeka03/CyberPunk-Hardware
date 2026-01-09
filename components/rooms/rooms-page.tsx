@@ -45,8 +45,7 @@ export function RoomsPage() {
   const roomTypes = [
     { value: "all", label: "All Rooms" },
     { value: "living", label: "Living Room" },
-    { value: "bedroom", label: "Bedroom" },
-    { value: "garage", label: "Garage" },
+    { value: "bedroom", label: "Bedroom" }
   ];
 
   return (

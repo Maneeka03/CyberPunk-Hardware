@@ -101,20 +101,31 @@ export default function BillPredictionContent() {
   const retrainModel = async () => {
     try {
       setRetraining(true);
-      await axios.post("http://localhost:8888/train-model");
+      const res  = await axios.post("http://localhost:8888/train-model");
 
-      setTimeout(() => {
-        setRetraining(false);
-        fetchPrediction();
-      }, 5 * 60 * 1000);
-    } catch (error) {
-      console.error("Error retraining model:", error);
+      // setTimeout(() => {
+      //   setRetraining(false);
+      //   fetchPrediction();
+      // }, 2 * 60 * 1000);
+      console.log("Retrain Response:", res.data);
+      if (res.data.status === "completed") {
+        await fetchPrediction(); 
+      }
+      else {
+      console.error("Training failed:", res.data.message);
+      }
+      } catch (error) {
+        console.error("Error retraining model:", error);
+      } finally {
       setRetraining(false);
     }
   };
 
   const latestBill =
     billData.length > 0 ? billData[billData.length - 1].cumulative_bill : 0;
+
+    console.log("Latest Bill:", latestBill);
+    console.log("Bill Data:", billData);
 
   return (
     <div className="grid gap-6">
